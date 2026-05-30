@@ -1,0 +1,44 @@
+
+# Name your project! Project names should contain only lowercase characters
+# and underscores. A good package name should reflect your organization's
+# name or the intended use of these models
+name: 'fleet_domain'
+version: '1.0.0'
+
+# This setting configures which "profile" dbt uses for this project.
+profile: 'fleet_domain'
+
+# These configurations specify where dbt should look for different types of files.
+# The `model-paths` config, for example, states that models in this project can be
+# found in the "models/" directory. You probably won't need to change these!
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+
+models:
+  fleet_domain:
+    staging:
+      +schema: staging
+    marts:
+      +schema: marts
+    dp_sales:
+      +schema: dp_sales
+    dp_customers:
+      +schema: dp_customers
+    data_products:
+      +schema: data_products
+      +persist_docs:
+        relation: true
+        columns: true
+
+target-path: "/tmp/dbt_target"
+log-path: "/tmp/dbt_logs"
+packages-install-path: "/tmp/dbt_packages"
+
+clean-targets:
+  - "/tmp/dbt_target"
+  - "/tmp/dbt_packages"

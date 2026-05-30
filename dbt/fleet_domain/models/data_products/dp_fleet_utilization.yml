@@ -1,0 +1,118 @@
+version: 2
+
+models:
+  - name: dp_fleet_utilization
+    description: >
+      Produkt danych prezentujący wykorzystanie floty pojazdów. Dla każdego pojazdu
+      w magazynie podaje łączną liczbę wynajmów, sumaryczną liczbę dni wynajmu,
+      liczbę dni obecności we flocie (od create_date), wskaźnik wykorzystania
+      (procent dni wynajmowanych względem dni we flocie), datę ostatniego wynajmu
+      oraz flagę niskiej aktywności (brak wynajmu w ostatnich 30 dniach).
+      Łączy stan magazynowy (stg_inventory), atrybuty pojazdów (stg_car) i fakt
+      wynajmów (stg_rental). Pojazdy bez wynajmów raportowane są z zerami
+      i pustą datą ostatniego wynajmu.
+
+    config:
+      materialized: table
+      contract:
+        enforced: true
+
+    meta:
+      contract:
+        id: dp_fleet_utilization
+        version: 1.0.0
+        domain: fleet  
+        owner: fleet-domain
+        address: pr-bigdata-2026-data-mesh.fleet_domain_data_products.dp_fleet_utilization
+        grain: one row per vehicle in inventory
+        primary_key:
+          - inventory_id
+        refresh: daily
+        consumers:
+          - sales
+        sources:
+          - wheelie_raw
+        sla:
+          freshness: daily
+
+    columns:
+      - name: inventory_id
+        data_type: integer
+        description: Unikalny identyfikator pozycji w magazynie pojazdów (klucz główny).
+        tests:
+          - not_null
+          - unique
+          - relationships:
+              to: ref('stg_inventory')
+              field: inventory_id
+
+      - name: store_id
+        data_type: integer
+        description: Identyfikator sklepu / lokalizacji, w której znajduje się pojazd.
+
+      - name: producer
+        data_type: string
+        description: Producent (marka) pojazdu, pochodzi z wymiaru samochodu (stg_car).
+
+      - name: model
+        data_type: string
+        description: Model pojazdu, pochodzi z wymiaru samochodu (stg_car).
+
+      - name: fuel_type
+        data_type: string
+        description: >
+          Rodzaj paliwa pojazdu.
+
+      - name: rental_rate
+        data_type: float
+        description: >
+          Stawka wynajmu pojazdu, pochodzi z wymiaru samochodu (stg_car).
+
+      - name: total_rentals
+        data_type: integer
+        description: >
+          Łączna liczba wynajmów danego pojazdu (COUNT z stg_rental).
+          Dla pojazdów bez żadnego wynajmu wartość wynosi 0 (COALESCE z LEFT JOIN).
+        tests:
+          - not_null
+
+      - name: rental_days
+        data_type: integer
+        description: >
+          Sumaryczna liczba dni wynajmu pojazdu, wyliczona jako suma różnic
+          DATE_DIFF(return_date, rental_date, DAY) ze wszystkich wynajmów w stg_rental.
+          Dla pojazdów bez wynajmów wartość wynosi 0 (COALESCE z LEFT JOIN).
+        tests:
+          - not_null
+
+      - name: fleet_days
+        data_type: integer
+        description: >
+          Liczba dni obecności pojazdu we flocie, wyliczona jako
+          DATE_DIFF(CURRENT_DATE(), DATE(create_date), DAY) ze stg_inventory.
+        tests:
+          - not_null
+
+      - name: utilization_pct
+        data_type: numeric
+        description: >
+          Procentowy wskaźnik wykorzystania pojazdu, wyliczony jako
+          ROUND(SAFE_DIVIDE(rental_days, fleet_days) * 100, 2).
+          Wartość 0 oznacza brak wynajmów. Może być NULL, gdy fleet_days = 0
+          (pojazd dodany dzisiaj) — wynik SAFE_DIVIDE.
+
+      - name: last_rental_date
+        data_type: timestamp
+        description: >
+          Data ostatniego wynajmu pojazdu (MAX(return_date) ze stg_rental).
+          NULL dla pojazdów bez żadnego wynajmu.
+
+      - name: low_activity_flag
+        data_type: boolean
+        description: >
+          Flaga niskiej aktywności pojazdu. TRUE, gdy ostatni wynajem
+          (last_rental_date) miał miejsce ponad 30 dni temu LUB pojazd
+          nigdy nie był wynajęty (last_rental_date IS NULL).
+          FALSE w pozostałych przypadkach.
+        tests:
+          - not_null

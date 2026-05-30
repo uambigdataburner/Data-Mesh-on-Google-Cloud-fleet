@@ -1,0 +1,137 @@
+[0m19:28:11.348051 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E597275D30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E597B59950>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E5992F3ED0>]}
+
+
+============================== 19:28:11.386743 | a7a5ec95-df04-4f39-bfe7-138ba88eb75a ==============================
+[0m19:28:11.386743 [info ] [MainThread]: Running with dbt=1.11.8
+[0m19:28:11.388920 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\pauli\\.dbt', 'use_colors': 'True', 'invocation_command': 'dbt run', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m19:28:11.389770 [error] [MainThread]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path C:\Users\pauli\OneDrive\Pulpit\Studia\Data-Mesh-on-Google-Cloud\dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m19:28:11.390968 [debug] [MainThread]: Command `dbt run` failed at 19:28:11.390794 after 0.29 seconds
+[0m19:28:11.391388 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E599307100>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E599337530>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001E5993096A0>]}
+[0m19:28:11.391815 [debug] [MainThread]: Flushing usage events
+[0m19:28:12.215268 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m19:28:49.998281 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A669A25D30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A66B3E9950>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A66BAE7ED0>]}
+
+
+============================== 19:28:50.003243 | ba60d966-0b17-40ae-8f32-eb081594cc58 ==============================
+[0m19:28:50.003243 [info ] [MainThread]: Running with dbt=1.11.8
+[0m19:28:50.004022 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\pauli\\.dbt', 'invocation_command': 'dbt debug', 'indirect_selection': 'eager', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m19:28:50.082426 [info ] [MainThread]: dbt version: 1.11.8
+[0m19:28:50.082982 [info ] [MainThread]: python version: 3.13.13
+[0m19:28:50.083455 [info ] [MainThread]: python path: C:\Users\pauli\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\python.exe
+[0m19:28:50.083847 [info ] [MainThread]: os info: Windows-11-10.0.26200-SP0
+[0m19:29:05.214161 [info ] [MainThread]: Using profiles dir at C:\Users\pauli\.dbt
+[0m19:29:05.214870 [info ] [MainThread]: Using profiles.yml file at C:\Users\pauli\.dbt\profiles.yml
+[0m19:29:05.215467 [info ] [MainThread]: Using dbt_project.yml file at C:\Users\pauli\OneDrive\Pulpit\Studia\Data-Mesh-on-Google-Cloud\dbt_project.yml
+[0m19:29:05.215972 [info ] [MainThread]: adapter type: bigquery
+[0m19:29:05.216427 [info ] [MainThread]: adapter version: 1.11.1
+[0m19:29:05.217188 [info ] [MainThread]: Configuration:
+[0m19:29:05.217687 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m19:29:05.218112 [info ] [MainThread]:   dbt_project.yml file [[31mERROR not found[0m]
+[0m19:29:05.218513 [info ] [MainThread]: Required dependencies:
+[0m19:29:05.218931 [debug] [MainThread]: Executing "git --help"
+[0m19:29:05.270344 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone      Clone a repository into a new directory\n   init       Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add        Add file contents to the index\n   mv         Move or rename a file, a directory, or a symlink\n   restore    Restore working tree files\n   rm         Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect     Use binary search to find the commit that introduced a bug\n   diff       Show changes between commits, commit and working tree, etc\n   grep       Print lines matching a pattern\n   log        Show commit logs\n   show       Show various types of objects\n   status     Show the working tree status\n\ngrow, mark and tweak your common history\n   backfill   Download missing objects in a partial clone\n   branch     List, create, or delete branches\n   commit     Record changes to the repository\n   merge      Join two or more development histories together\n   rebase     Reapply commits on top of another base tip\n   reset      Reset current HEAD to the specified state\n   switch     Switch branches\n   tag        Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch      Download objects and refs from another repository\n   pull       Fetch from and integrate with another repository or a local branch\n   push       Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m19:29:05.270910 [debug] [MainThread]: STDERR: "b''"
+[0m19:29:05.271352 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m19:29:05.271996 [info ] [MainThread]: Connection:
+[0m19:29:05.272626 [info ] [MainThread]:   method: oauth
+[0m19:29:05.273167 [info ] [MainThread]:   database: pr-bigdata-2026-data-mesh
+[0m19:29:05.274095 [info ] [MainThread]:   execution_project: pr-bigdata-2026-data-mesh
+[0m19:29:05.274732 [info ] [MainThread]:   schema: wheelie_data
+[0m19:29:05.275388 [info ] [MainThread]:   location: europe-central2
+[0m19:29:05.275994 [info ] [MainThread]:   priority: interactive
+[0m19:29:05.276555 [info ] [MainThread]:   maximum_bytes_billed: None
+[0m19:29:05.277009 [info ] [MainThread]:   impersonate_service_account: None
+[0m19:29:05.277696 [info ] [MainThread]:   job_retry_deadline_seconds: None
+[0m19:29:05.278442 [info ] [MainThread]:   job_retries: 1
+[0m19:29:05.278999 [info ] [MainThread]:   job_creation_timeout_seconds: None
+[0m19:29:05.279735 [info ] [MainThread]:   job_execution_timeout_seconds: 300
+[0m19:29:05.280409 [info ] [MainThread]:   timeout_seconds: 300
+[0m19:29:05.281063 [info ] [MainThread]:   client_id: None
+[0m19:29:05.281701 [info ] [MainThread]:   token_uri: None
+[0m19:29:05.282705 [info ] [MainThread]:   compute_region: None
+[0m19:29:05.283329 [info ] [MainThread]:   dataproc_cluster_name: None
+[0m19:29:05.283949 [info ] [MainThread]:   gcs_bucket: None
+[0m19:29:05.284562 [info ] [MainThread]:   dataproc_batch: None
+[0m19:29:05.285509 [info ] [MainThread]: Registered adapter: bigquery=1.11.1
+[0m19:29:06.103572 [debug] [MainThread]: Acquiring new bigquery connection 'debug'
+[0m19:29:06.104060 [debug] [MainThread]: On debug: select 1 as id
+[0m19:29:06.104396 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m19:29:11.722888 [debug] [MainThread]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=pr-bigdata-2026-data-mesh&j=bq:europe-central2:72b3aae6-9614-4db2-8685-c75a38dac3d1&page=queryresults
+[0m19:29:11.961402 [debug] [MainThread]: SQL status: OK in 0.238 seconds
+[0m19:29:15.234927 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m19:29:15.235722 [info ] [MainThread]: [31m1 check failed:[0m
+[0m19:29:15.236261 [info ] [MainThread]: Project loading failed for the following reason:
+ project path <C:\Users\pauli\OneDrive\Pulpit\Studia\Data-Mesh-on-Google-Cloud\dbt_project.yml> not found
+
+[0m19:29:15.237437 [debug] [MainThread]: Command `dbt debug` failed at 19:29:15.237255 after 25.35 seconds
+[0m19:29:15.237871 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m19:29:15.238214 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A67AC62D70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A67ACD3650>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A67AC57CE0>]}
+[0m19:29:15.238633 [debug] [MainThread]: Flushing usage events
+[0m19:29:15.957711 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m13:04:12.050312 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022B7F705D30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022B7FFE9950>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022B816E7ED0>]}
+
+
+============================== 13:04:12.099576 | 8ddf6775-2157-42bb-9917-d8f95814e0a4 ==============================
+[0m13:04:12.099576 [info ] [MainThread]: Running with dbt=1.11.8
+[0m13:04:12.101323 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': 'C:\\Users\\pauli\\.dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'invocation_command': 'dbt debug', 'indirect_selection': 'eager', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m13:04:12.450090 [info ] [MainThread]: dbt version: 1.11.8
+[0m13:04:12.451826 [info ] [MainThread]: python version: 3.13.13
+[0m13:04:12.474419 [info ] [MainThread]: python path: C:\Users\pauli\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\python.exe
+[0m13:04:12.485910 [info ] [MainThread]: os info: Windows-11-10.0.26200-SP0
+[0m13:04:30.797084 [info ] [MainThread]: Using profiles dir at C:\Users\pauli\.dbt
+[0m13:04:30.798541 [info ] [MainThread]: Using profiles.yml file at C:\Users\pauli\.dbt\profiles.yml
+[0m13:04:30.799285 [info ] [MainThread]: Using dbt_project.yml file at C:\Users\pauli\OneDrive\Pulpit\Studia\Data-Mesh-on-Google-Cloud\dbt_project.yml
+[0m13:04:30.799767 [info ] [MainThread]: adapter type: bigquery
+[0m13:04:30.800404 [info ] [MainThread]: adapter version: 1.11.1
+[0m13:04:30.801059 [info ] [MainThread]: Configuration:
+[0m13:04:30.801544 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m13:04:30.801982 [info ] [MainThread]:   dbt_project.yml file [[31mERROR not found[0m]
+[0m13:04:30.802411 [info ] [MainThread]: Required dependencies:
+[0m13:04:30.802973 [debug] [MainThread]: Executing "git --help"
+[0m13:04:30.897618 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone      Clone a repository into a new directory\n   init       Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add        Add file contents to the index\n   mv         Move or rename a file, a directory, or a symlink\n   restore    Restore working tree files\n   rm         Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect     Use binary search to find the commit that introduced a bug\n   diff       Show changes between commits, commit and working tree, etc\n   grep       Print lines matching a pattern\n   log        Show commit logs\n   show       Show various types of objects\n   status     Show the working tree status\n\ngrow, mark and tweak your common history\n   backfill   Download missing objects in a partial clone\n   branch     List, create, or delete branches\n   commit     Record changes to the repository\n   merge      Join two or more development histories together\n   rebase     Reapply commits on top of another base tip\n   reset      Reset current HEAD to the specified state\n   switch     Switch branches\n   tag        Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch      Download objects and refs from another repository\n   pull       Fetch from and integrate with another repository or a local branch\n   push       Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m13:04:30.898419 [debug] [MainThread]: STDERR: "b''"
+[0m13:04:30.899000 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m13:04:30.899547 [info ] [MainThread]: Connection:
+[0m13:04:30.900306 [info ] [MainThread]:   method: oauth
+[0m13:04:30.900986 [info ] [MainThread]:   database: pr-bigdata-2026-data-mesh
+[0m13:04:30.901466 [info ] [MainThread]:   execution_project: pr-bigdata-2026-data-mesh
+[0m13:04:30.901964 [info ] [MainThread]:   schema: wheelie_data
+[0m13:04:30.902477 [info ] [MainThread]:   location: europe-central2
+[0m13:04:30.902990 [info ] [MainThread]:   priority: interactive
+[0m13:04:30.903499 [info ] [MainThread]:   maximum_bytes_billed: None
+[0m13:04:30.904445 [info ] [MainThread]:   impersonate_service_account: None
+[0m13:04:30.905309 [info ] [MainThread]:   job_retry_deadline_seconds: None
+[0m13:04:30.906128 [info ] [MainThread]:   job_retries: 1
+[0m13:04:30.906906 [info ] [MainThread]:   job_creation_timeout_seconds: None
+[0m13:04:30.907572 [info ] [MainThread]:   job_execution_timeout_seconds: 300
+[0m13:04:30.908171 [info ] [MainThread]:   timeout_seconds: 300
+[0m13:04:30.908870 [info ] [MainThread]:   client_id: None
+[0m13:04:30.910165 [info ] [MainThread]:   token_uri: None
+[0m13:04:30.911193 [info ] [MainThread]:   compute_region: None
+[0m13:04:30.915507 [info ] [MainThread]:   dataproc_cluster_name: None
+[0m13:04:30.917836 [info ] [MainThread]:   gcs_bucket: None
+[0m13:04:30.918431 [info ] [MainThread]:   dataproc_batch: None
+[0m13:04:30.919302 [info ] [MainThread]: Registered adapter: bigquery=1.11.1
+[0m13:04:31.726468 [debug] [MainThread]: Acquiring new bigquery connection 'debug'
+[0m13:04:31.726957 [debug] [MainThread]: On debug: select 1 as id
+[0m13:04:31.727600 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m13:04:36.384469 [debug] [MainThread]: BigQuery adapter: https://console.cloud.google.com/bigquery?project=pr-bigdata-2026-data-mesh&j=bq:europe-central2:3d686f44-f76c-4c05-9c32-060489a7a07b&page=queryresults
+[0m13:04:36.570104 [debug] [MainThread]: SQL status: OK in 0.185 seconds
+[0m13:04:40.820451 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m13:04:40.821467 [info ] [MainThread]: [31m1 check failed:[0m
+[0m13:04:40.822203 [info ] [MainThread]: Project loading failed for the following reason:
+ project path <C:\Users\pauli\OneDrive\Pulpit\Studia\Data-Mesh-on-Google-Cloud\dbt_project.yml> not found
+
+[0m13:04:40.824045 [debug] [MainThread]: Command `dbt debug` failed at 13:04:40.823711 after 29.07 seconds
+[0m13:04:40.824851 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m13:04:40.825634 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022B90862D70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022B908D3650>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022B90857CE0>]}
+[0m13:04:40.826406 [debug] [MainThread]: Flushing usage events
+[0m13:04:41.662894 [debug] [MainThread]: An error was encountered while trying to flush usage events

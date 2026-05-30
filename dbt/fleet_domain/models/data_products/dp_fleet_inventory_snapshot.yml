@@ -1,0 +1,96 @@
+version: 2
+
+models:
+  - name: dp_fleet_inventory_snapshot
+    description: >
+      Produkt danych prezentujący migawkę (snapshot) floty pojazdów wraz z ich
+      dostępnością do wynajmu. Dla każdego pojazdu w magazynie podaje atrybuty
+      (marka, model, rok produkcji, typ paliwa, numer rejestracyjny, stawka wynajmu),
+      datę ostatniego zwrotu oraz flagę dostępności. Pojazd jest oznaczony jako
+      dostępny, gdy nigdy nie był wynajęty albo ostatni zwrot nastąpił najpóźniej
+      dzisiaj. Łączy stan magazynowy (stg_inventory), atrybuty pojazdów (stg_car)
+      i fakt wynajmów (stg_rental).
+
+    config:
+      materialized: table
+      contract:
+        enforced: true
+
+    meta:
+      contract:
+        id: dp_fleet_inventory_snapshot
+        version: 1.0.0
+        domain: fleet  
+        owner: fleet-domain 
+        address: pr-bigdata-2026-data-mesh.fleet_domain_data_products.dp_fleet_inventory_snapshot  
+        grain: one row per vehicle in inventory
+        primary_key:
+          - inventory_id
+        refresh: daily 
+        consumers:
+          - sales
+        sources:
+          - wheelie_raw
+        sla:
+          freshness: daily
+
+    columns:
+      - name: inventory_id
+        data_type: integer
+        description: Unikalny identyfikator pozycji w magazynie pojazdów (klucz główny).
+        tests:
+          - not_null
+          - unique
+          - relationships:
+              to: ref('stg_inventory')
+              field: inventory_id
+
+      - name: store_id
+        data_type: integer
+        description: Identyfikator sklepu / lokalizacji, w której znajduje się pojazd.
+
+      - name: producer
+        data_type: string
+        description: Producent (marka) pojazdu, pochodzi z wymiaru samochodu (stg_car).
+
+      - name: model
+        data_type: string
+        description: Model pojazdu, pochodzi z wymiaru samochodu (stg_car).
+
+      - name: production_year
+        data_type: integer
+        description: Rok produkcji pojazdu.
+
+      - name: fuel_type
+        data_type: string
+        description: >
+          Rodzaj paliwa pojazdu. TODO: udokumentować dozwolone wartości
+          (np. petrol, diesel, electric, hybrid).
+
+      - name: rental_rate
+        data_type: float
+        description: >
+          Stawka wynajmu pojazdu, pochodzi z wymiaru samochodu (stg_car).
+
+      - name: license_plates
+        data_type: string
+        description: Numer rejestracyjny pojazdu.
+        tests:
+          - not_null
+
+      - name: last_return_date
+        data_type: timestamp 
+        description: >
+          Data ostatniego zwrotu pojazdu (MAX(return_date) ze stg_rental).
+          NULL dla pojazdów, które nigdy nie były wynajęte.
+
+      - name: available_flag
+        data_type: boolean
+        description: >
+          Flaga dostępności pojazdu do wynajmu. TRUE, gdy pojazd nigdy nie był
+          wynajęty (last_return_date IS NULL) lub ostatni zwrot nastąpił
+          najpóźniej dzisiaj (last_return_date <= CURRENT_DATE()).
+          FALSE, gdy ostatni zwrot zaplanowany jest w przyszłości
+          (pojazd aktualnie wynajęty).
+        tests:
+          - not_null

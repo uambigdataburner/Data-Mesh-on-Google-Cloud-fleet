@@ -1,0 +1,13 @@
+fleet_domain:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      project: pr-bigdata-2026-data-mesh
+      dataset: fleet_domain
+      method: oauth
+      location: europe-central2             
+      threads: 4
+      timeout_seconds: 300
+      priority: interactive
+      impersonate_service_account: fleet-domain@pr-bigdata-2026-data-mesh.iam.gserviceaccount.com

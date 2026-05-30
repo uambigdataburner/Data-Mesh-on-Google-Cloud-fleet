@@ -1,0 +1,33 @@
+version: 2
+
+sources:
+  - name: wheelie
+    database: mm-bigdata-2026-data-mesh
+    schema: wheelie_fleet_shared
+
+    tables:
+      - name: rental
+      - name: car
+      - name: inventory
+      - name: equipment
+      - name: store
+      - name: service
+
+
+  - name: sales_products
+    database: data-mesh-pk
+    schema: wheelie_sales_products
+    description: "Sales"
+    tables:
+      - name: dp_customer_sales_activity
+        description: "Agg"
+      - name: dp_rental_payment_ledger
+      - name: dp_rental_events  
+
+  - name: crm_data_products
+    database: bw-bigdata-2026-data-mesh
+    schema: crm_data_products
+    tables:
+      - name: dp_customer_profile
+      - name: dp_customer_segmentation
+ 

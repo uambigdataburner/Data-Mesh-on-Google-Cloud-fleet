@@ -1,0 +1,106 @@
+version: 2
+
+models:
+  - name: dp_car_catalog
+    description: >
+      Produkt danych łączący stan magazynowy pojazdów (inventory) z atrybutami
+      samochodów (marka, model, stawka wynajmu). Reprezentuje pełen widok floty
+      dostępnej w wypożyczalni wraz z informacjami o wieku pojazdu, typie paliwa,
+      lokalizacji (sklepie) oraz cenach zakupu i sprzedaży.
+
+    config:
+      materialized: table
+      contract:
+        enforced: true
+
+    meta:
+      contract:
+        id: dp_car_catalog
+        version: 1.0.0
+        domain: fleet  
+        owner: fleet-domain  
+        address: pr-bigdata-2026-data-mesh.fleet_domain_data_products.dp_car_catalog 
+        grain: one row per vehicle in catalog
+        primary_key:
+          - inventory_id
+        refresh: daily  
+        consumers:
+          - crm_team
+        sources:
+          - wheelie_raw
+        sla:
+          freshness: daily  
+
+    columns:
+      - name: inventory_id
+        data_type: integer
+        description: Unikalny identyfikator pozycji w magazynie pojazdów.
+        tests:
+          - not_null
+          - unique
+
+      - name: license_plates
+        data_type: string
+        description: Numer rejestracyjny pojazdu.
+        tests:
+          - not_null
+
+      - name: producer
+        data_type: string
+        description: Producent (marka) pojazdu, pochodzi z wymiaru samochodu (stg_car).
+
+      - name: model
+        data_type: string
+        description: Model pojazdu, pochodzi z wymiaru samochodu (stg_car).
+
+      - name: production_year
+        data_type: integer
+        description: Rok produkcji pojazdu.
+
+      - name: vehicle_age
+        data_type: integer
+        description: >
+          Wiek pojazdu w latach, wyliczony jako różnica między bieżącym rokiem
+          a rokiem produkcji (EXTRACT(YEAR FROM CURRENT_DATE()) - production_year).
+
+      - name: vehicle_age_group
+        data_type: string
+        description: >
+          Grupa wiekowa pojazdu wyliczona z roku produkcji. Dozwolone wartości:
+          'NEW' (production_year >= 2020), 'MID' (production_year >= 2015),
+          'OLD' (pozostałe).
+        tests:
+          - accepted_values:
+              values: ['NEW', 'MID', 'OLD']
+
+      - name: fuel_type
+        data_type: string
+        description: >
+          Rodzaj paliwa pojazdu. 
+
+      - name: store_id
+        data_type: integer
+        description: Identyfikator sklepu / lokalizacji, w której znajduje się pojazd.
+
+      - name: rental_rate
+        data_type: float
+        description: >
+          Stawka wynajmu pojazdu, pochodzi z wymiaru samochodu (stg_car).
+
+      - name: purchase_price
+        data_type: numeric
+        description: >
+          Cena zakupu pojazdu (castowana do NUMERIC w stg_inventory).
+          Kolumna oznaczona policy tagiem — dostęp wymaga odpowiednich uprawnień
+          w BigQuery Data Catalog.
+        policy_tags:
+          - "projects/pr-bigdata-2026-data-mesh/locations/europe-central2/taxonomies/887252236427296983/policyTags/9023094766871178684"
+
+      - name: sell_price
+        data_type: numeric
+        description: >
+          Cena sprzedaży pojazdu (castowana do NUMERIC w stg_inventory).
+          Kolumna oznaczona policy tagiem — dostęp wymaga odpowiednich uprawnień
+          w BigQuery Data Catalog.
+        policy_tags:
+          - "projects/pr-bigdata-2026-data-mesh/locations/europe-central2/taxonomies/887252236427296983/policyTags/9023094766871178684"

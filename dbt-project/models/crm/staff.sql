@@ -1,1 +1,0 @@
-select * from {{ source('wheelie_raw', 'staff') }}

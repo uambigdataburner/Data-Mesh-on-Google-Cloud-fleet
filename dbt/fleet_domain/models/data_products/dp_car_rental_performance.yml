@@ -1,0 +1,93 @@
+version: 2
+
+models:
+  - name: dp_car_rental_performance
+    description: >
+      Produkt danych prezentujący wydajność wynajmu poszczególnych pojazdów floty.
+      Dla każdego pojazdu w magazynie podaje łączną liczbę wynajmów oraz segment
+      wydajności (VERY_LOW / LOW / MEDIUM / HIGH) wyliczany na podstawie liczby
+      wynajmów. Pojazdy bez żadnego wynajmu są raportowane z wartością 0
+      i segmentem VERY_LOW. Łączy dane magazynowe (stg_inventory), atrybuty
+      pojazdów (stg_car) oraz fakt wynajmów (fct_rentals).
+
+    config:
+      materialized: table
+      contract:
+        enforced: true
+
+    meta:
+      contract:
+        id: dp_car_rental_performance
+        version: 1.0.0
+        domain: fleet  
+        owner: fleet-domain  
+        address: pr-bigdata-2026-data-mesh.fleet_domain_data_products.dp_car_rental_performance
+        grain: one row per vehicle in inventory
+        primary_key:
+          - inventory_id
+        refresh: daily 
+        consumers:
+          - crm_team
+        sources:
+          - wheelie_raw
+        sla:
+          freshness: daily
+
+    columns:
+      - name: inventory_id
+        data_type: integer
+        description: Unikalny identyfikator pozycji w magazynie pojazdów (klucz główny).
+        tests:
+          - not_null
+          - unique
+
+      - name: license_plates
+        data_type: string
+        description: Numer rejestracyjny pojazdu.
+        tests:
+          - not_null
+
+      - name: producer
+        data_type: string
+        description: Producent (marka) pojazdu, pochodzi z wymiaru samochodu (stg_car).
+
+      - name: model
+        data_type: string
+        description: Model pojazdu, pochodzi z wymiaru samochodu (stg_car).
+
+      - name: production_year
+        data_type: integer
+        description: Rok produkcji pojazdu.
+
+      - name: vehicle_age_group
+        data_type: string
+        description: >
+          Grupa wiekowa pojazdu wyliczona ze stg_inventory na podstawie roku produkcji.
+          Dozwolone wartości: 'NEW' (production_year >= 2020),
+          'MID' (production_year >= 2015), 'OLD' (pozostałe).
+        tests:
+          - accepted_values:
+              values: ['NEW', 'MID', 'OLD']
+
+      - name: store_id
+        data_type: integer
+        description: Identyfikator sklepu / lokalizacji, w której znajduje się pojazd.
+
+      - name: total_rentals
+        data_type: integer
+        description: >
+          Łączna liczba wynajmów danego pojazdu (COUNT z stg_rental w fct_rentals).
+          Dla pojazdów bez żadnego wynajmu wartość wynosi 0 (COALESCE z LEFT JOIN).
+        tests:
+          - not_null
+
+      - name: rental_performance_segment
+        data_type: string
+        description: >
+          Segment wydajności wynajmu pojazdu wyliczony z total_rentals.
+          Dozwolone wartości: 'VERY_LOW' (total_rentals = 0),
+          'LOW' (1-4), 'MEDIUM' (5-14), 'HIGH' (>= 15).
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['VERY_LOW', 'LOW', 'MEDIUM', 'HIGH']
